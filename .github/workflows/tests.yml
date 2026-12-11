@@ -1,0 +1,104 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Run tests
+        run: python -m pytest -q
+        env:
+          ECM_TRIAGE_MODE: demo
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and start the stack with docker compose
+        run: docker compose up -d --build
+
+      - name: Wait for the health endpoint
+        run: |
+          set -euo pipefail
+          ready=no
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://localhost:8000/api/health -o /tmp/health.json; then
+              ready=yes
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" != "yes" ]; then
+            echo "the API never answered /api/health" >&2
+            docker compose logs --no-color >&2
+            exit 1
+          fi
+          cat /tmp/health.json
+          jq -e '.status == "ok"' /tmp/health.json
+          jq -e '.mode == "demo"' /tmp/health.json
+          jq -e '.live_available == false' /tmp/health.json
+          jq -e '(.classes | length) > 0' /tmp/health.json
+
+      - name: Triage the bundled samples inside the container
+        run: |
+          set -euo pipefail
+          curl -fsS -X POST http://localhost:8000/api/demo/samples -o /tmp/queued.json
+          jq -e '.documents | length == 3' /tmp/queued.json
+
+          pending=1
+          for attempt in $(seq 1 60); do
+            curl -fsS 'http://localhost:8000/api/documents?limit=10' -o /tmp/docs.json
+            pending=$(jq '[.documents[] | select(.status == "queued" or .status == "processing")] | length' /tmp/docs.json)
+            if [ "$pending" = "0" ]; then break; fi
+            sleep 2
+          done
+          cat /tmp/docs.json
+
+          jq -e '[.documents[] | select(.status == "failed")] | length == 0' /tmp/docs.json
+          jq -e '[.documents[] | select(.status == "classified")] | length >= 1' /tmp/docs.json
+          jq -e '[.documents[] | select(.status == "review")] | length >= 1' /tmp/docs.json
+          jq -e '[.documents[] | select(.status == "classified") | select(.metadata != null)] | length >= 1' /tmp/docs.json
+          jq -e '[.documents[] | select((.result.summary // "") != "")] | length == 3' /tmp/docs.json
+
+      - name: Upload a DOCX through the HTTP API
+        run: |
+          set -euo pipefail
+          curl -fsS -X POST http://localhost:8000/api/documents \
+            -F "files=@samples/hr_leave_policy.docx" -o /tmp/upload.json
+          doc_id=$(jq -r '.documents[0].id' /tmp/upload.json)
+          echo "uploaded $doc_id"
+
+          for attempt in $(seq 1 60); do
+            curl -fsS "http://localhost:8000/api/documents/$doc_id" -o /tmp/doc.json
+            status=$(jq -r '.status' /tmp/doc.json)
+            if [ "$status" != "queued" ] && [ "$status" != "processing" ]; then break; fi
+            sleep 2
+          done
+          cat /tmp/doc.json
+          jq -e '.status == "classified" or .status == "review"' /tmp/doc.json
+          jq -e '.source.format == "docx"' /tmp/doc.json
+          jq -e '(.result.document_class // "") != ""' /tmp/doc.json
+
+      - name: Container logs
+        if: always()
+        run: docker compose logs --no-color
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose down -v

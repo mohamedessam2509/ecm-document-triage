@@ -1,0 +1,21 @@
+services:
+  ecm-triage:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # auto: live when the provider key is set, demo otherwise
+      ECM_TRIAGE_MODE: ${ECM_TRIAGE_MODE:-auto}
+      # any OpenAI-compatible endpoint; the xAI values are the defaults
+      ECM_TRIAGE_BASE_URL: ${ECM_TRIAGE_BASE_URL:-https://api.x.ai/v1}
+      ECM_TRIAGE_MODEL: ${ECM_TRIAGE_MODEL:-grok-4.7}
+      ECM_TRIAGE_API_KEY_ENV: ${ECM_TRIAGE_API_KEY_ENV:-XAI_API_KEY}
+      ECM_TRIAGE_API_STYLE: ${ECM_TRIAGE_API_STYLE:-responses}
+      ECM_TRIAGE_STRUCTURED_OUTPUT: ${ECM_TRIAGE_STRUCTURED_OUTPUT:-json_schema}
+      XAI_API_KEY: ${XAI_API_KEY:-}
+      ECM_TRIAGE_DB: /app/data/triage.db
+    volumes:
+      - triage-data:/app/data
+
+volumes:
+  triage-data:
