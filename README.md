@@ -206,36 +206,115 @@ probably blocked and wants to come back with a ladder and a second person.
 ...
 ```
 
-Real output of `python -m ecm_triage samples/facilities_visit_notes.txt --demo`, trimmed to the parts that matter:
+Real output of `python -m ecm_triage samples/facilities_visit_notes.txt`, run on
+2026-12-11 against **Google's Gemini API** (provider: Google AI Studio, model
+`gemini-3.5-flash-lite`, through its OpenAI-compatible endpoint). Nothing in the
+block is edited:
 
 ```json
 {
-  "mode": "demo",
-  "model": "grok-4.7",
-  "source": {"filename": "facilities_visit_notes.txt", "format": "txt", "characters": 660},
-  "warnings": [
-    "demo mode: result replayed from a bundled recorded response, not a live API call",
-    "confidence 0.38 is below the 0.60 threshold, so the document went to review"
-  ],
+  "schema_version": 1,
+  "mode": "live",
+  "model": "gemini-3.5-flash-lite",
+  "source": {
+    "filename": "facilities_visit_notes.txt",
+    "format": "txt",
+    "pages": null,
+    "characters": 660,
+    "sha256": "db1b9feba03a69dba3a2498a60461af1db04522f84b62a045a2e6717f26e444a",
+    "truncated": false
+  },
+  "warnings": [],
   "result": {
     "document_class": "Other",
-    "confidence": 0.38,
-    "title": "Second floor walk-through notes",
+    "confidence": 0.85,
+    "title": "Second Floor Walk-Through Notes",
     "author": null,
     "document_date": null,
     "department": "Facilities",
     "retention_hint": "unknown",
-    "summary": "Undated working notes from a walk-through of the second floor with a contractor: two dripping air-conditioning units above the ceiling grid, three failed light fittings in the meeting room, and an out-of-date fire extinguisher near the stairs.",
-    "keywords": ["facilities", "air conditioning", "contractor visit", "lighting", "fire extinguisher"],
-    "rationale": "Informal, undated notes with no addressee, decision or formal record structure.",
-    "needs_review": true
+    "summary": "Informal notes from a second-floor facilities walk-through detailing dripping AC units, broken lights, and an expired fire extinguisher. The author plans to follow up the following week.",
+    "keywords": [
+      "facilities",
+      "walk-through",
+      "maintenance",
+      "AC units",
+      "repairs"
+    ],
+    "rationale": "Informal site visit notes that do not fit standard business document classes.",
+    "needs_review": false
+  },
+  "suggested_metadata": {
+    "category": "ECM Document Triage",
+    "attributes": [
+      {
+        "name": "DocumentClass",
+        "type": "Text",
+        "value": "Other"
+      },
+      {
+        "name": "DocumentTitle",
+        "type": "Text",
+        "value": "Second Floor Walk-Through Notes"
+      },
+      {
+        "name": "DocumentDate",
+        "type": "Date",
+        "value": null
+      },
+      {
+        "name": "Author",
+        "type": "Text",
+        "value": null
+      },
+      {
+        "name": "Department",
+        "type": "Text",
+        "value": "Facilities"
+      },
+      {
+        "name": "RetentionHint",
+        "type": "Text",
+        "value": "unknown"
+      },
+      {
+        "name": "ClassificationConfidence",
+        "type": "Real",
+        "value": 0.85
+      },
+      {
+        "name": "Keywords",
+        "type": "Text",
+        "value": "facilities; walk-through; maintenance; AC units; repairs"
+      },
+      {
+        "name": "Summary",
+        "type": "Text",
+        "value": "Informal notes from a second-floor facilities walk-through detailing dripping AC units, broken lights, and an expired fire extinguisher. The author plans to follow up the following week."
+      },
+      {
+        "name": "NeedsReview",
+        "type": "Text",
+        "value": "No"
+      }
+    ]
   }
 }
 ```
 
-That is the behaviour the review queue exists for: the model declines to file an ambiguous document, the service routes it to a person, and the person's decision is recorded.
+Two things are worth reading there. The Content Server payload is built only
+from fields that passed validation, and `confidence` is the model's own number,
+not a measured probability. The same document replayed in demo mode scores 0.38
+and is routed to `review`: the number is model-specific, which is why the
+threshold is a routing rule a records manager tunes rather than a calibrated
+probability.
 
-The invoice sample, by contrast, comes back `classified` at 0.96 with a date, an author, a vendor, a PO reference and a total.
+The invoice sample comes back `classified` in both modes, with a date, an
+author, a vendor, a PO reference and a total.
+
+xAI Grok remains the documented default, but it was not called live for this
+repository. The run above is the only live call recorded here, and it used
+Gemini.
 
 ## Tests
 
@@ -253,6 +332,7 @@ python -m pytest -q
 - **Confidence is not calibrated.** The number is the model's own estimate, not a measured probability. The threshold is a routing rule. Tune it against your own documents before trusting it.
 - **Cost scales with pages.** At the prices listed on the xAI models page at the time of writing (2 USD per million input tokens, 6 USD per million output tokens for `grok-4.7`), a text page of roughly 500 to 800 tokens costs a fraction of a cent, but a large backlog adds up. Documents are truncated at `max_input_chars` (120,000 by default) and the truncation is reported as a warning.
 - **Text only, English-tuned.** Extraction and prompt are oriented to Latin-script business documents. Arabic and mixed-language documents have not been tested.
+- **One provider was exercised live.** The example above was produced with Google's Gemini API through its OpenAI-compatible endpoint. xAI Grok is the documented default and the request shape follows the current xAI docs, but no live Grok call was made for this repository, and the fallback path for providers without schema support was exercised only against a stub.
 - **Provider behaviour varies.** The schema is a request, not a guarantee: a provider that ignores it is validated locally, so a loose model shows up as a validation error rather than bad metadata, but the fallback path is not exercised against real providers here.
 - **Privacy.** In live mode the extracted text leaves your network and goes to the configured provider. Do not point this at a corpus that is not allowed to leave.
 - **No Content Server connector.** The output is a category payload for your import tooling, not a call into Content Server.
