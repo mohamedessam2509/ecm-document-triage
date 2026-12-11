@@ -1,0 +1,25 @@
+{
+  "document": "hr_leave_policy.docx",
+  "document_sha256": "a4490b8bf9d2f99af48ea963eb8ca0d51dc2031a37714653b19c09f8acad387b",
+  "model": "grok-4.7",
+  "recorded_at": "2026-12-11",
+  "note": "Hand-checked structured output bundled for demo mode. Not a live API response.",
+  "result": {
+    "document_class": "Policy",
+    "confidence": 0.92,
+    "title": "Annual Leave Policy (HR-POL-014, revision 3)",
+    "author": "Human Resources Department",
+    "document_date": "2026-01-01",
+    "department": "Human Resources",
+    "retention_hint": "7 years after supersession (section 8 of the policy)",
+    "summary": "HR-POL-014 revision 3 sets annual leave at 21 working days a year, rising to 30 after ten years of service, with up to five days carried into the next year. Requests go through the self-service portal five working days ahead; the document also covers sick leave, public holidays and retention of superseded revisions.",
+    "keywords": [
+      "annual leave",
+      "HR-POL-014",
+      "leave entitlement",
+      "carry-over",
+      "human resources"
+    ],
+    "rationale": "Internal policy with a named owner, effective date, revision number and review cycle."
+  }
+}

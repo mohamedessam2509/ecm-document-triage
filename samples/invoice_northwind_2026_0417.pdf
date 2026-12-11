@@ -1,0 +1,70 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 2195 >>
+stream
+BT /F2 16 Tf 1 0 0 1 50 790 Tm (NORTHWIND INDUSTRIAL SUPPLY LLC) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 772 Tm (14 El Nasr Road, Nasr City, Cairo, Egypt   VAT Reg. No. 412-885-301) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 760 Tm (accounts@northwind-supply.example   +20 2 2345 6789) Tj ET
+BT /F2 13 Tf 1 0 0 1 50 730 Tm (INVOICE) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 712 Tm (Invoice number: INV-2026-0417) Tj ET
+BT /F1 9 Tf 1 0 0 1 300 712 Tm (Invoice date: 2026-03-14) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 700 Tm (Bill to: Orbit Technical Services, 22 Makram Ebeid St, Cairo) Tj ET
+BT /F1 9 Tf 1 0 0 1 300 700 Tm (Payment terms: Net 30) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 688 Tm (Customer PO: PO-2026-0092) Tj ET
+BT /F1 9 Tf 1 0 0 1 300 688 Tm (Due date: 2026-04-13) Tj ET
+BT /F2 9 Tf 1 0 0 1 50 656 Tm (Description) Tj ET
+BT /F2 9 Tf 1 0 0 1 330 656 Tm (Qty) Tj ET
+BT /F2 9 Tf 1 0 0 1 380 656 Tm (Unit price (EGP)) Tj ET
+BT /F2 9 Tf 1 0 0 1 480 656 Tm (Amount (EGP)) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 644 Tm (Stainless steel mounting brackets, 120 mm) Tj ET
+BT /F1 9 Tf 1 0 0 1 330 644 Tm (120) Tj ET
+BT /F1 9 Tf 1 0 0 1 380 644 Tm (42.50) Tj ET
+BT /F1 9 Tf 1 0 0 1 480 644 Tm (5,100.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 632 Tm (Cable tray, galvanised, 2 m) Tj ET
+BT /F1 9 Tf 1 0 0 1 330 632 Tm (40) Tj ET
+BT /F1 9 Tf 1 0 0 1 380 632 Tm (96.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 480 632 Tm (3,840.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 620 Tm (Installation consumables kit) Tj ET
+BT /F1 9 Tf 1 0 0 1 330 620 Tm (6) Tj ET
+BT /F1 9 Tf 1 0 0 1 380 620 Tm (180.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 480 620 Tm (1,080.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 380 596 Tm (Subtotal) Tj ET
+BT /F1 9 Tf 1 0 0 1 480 596 Tm (10,020.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 380 584 Tm (VAT 14%) Tj ET
+BT /F1 9 Tf 1 0 0 1 480 584 Tm (1,402.80) Tj ET
+BT /F2 10 Tf 1 0 0 1 380 572 Tm (Total due) Tj ET
+BT /F2 10 Tf 1 0 0 1 480 572 Tm (11,422.80) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 50 540 Tm (Payment to: Commercial International Bank, account 1002 5567 8891 0043,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 50 530 Tm (quoting invoice INV-2026-0417. Late payment is subject to a 1.5% monthly charge.) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 50 512 Tm (Goods remain the property of Northwind Industrial Supply LLC until paid in full.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2697
+%%EOF

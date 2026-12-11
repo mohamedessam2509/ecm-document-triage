@@ -1,0 +1,25 @@
+{
+  "document": "invoice_northwind_2026_0417.pdf",
+  "document_sha256": "7d72dc388fefac348edc1fa0d8e1c2eaa2cf95e46d9a82eeb77e555e81dbbe38",
+  "model": "grok-4.7",
+  "recorded_at": "2026-12-11",
+  "note": "Hand-checked structured output bundled for demo mode. Not a live API response.",
+  "result": {
+    "document_class": "Invoice",
+    "confidence": 0.96,
+    "title": "Invoice INV-2026-0417 from Northwind Industrial Supply",
+    "author": "Northwind Industrial Supply LLC",
+    "document_date": "2026-03-14",
+    "department": "Finance",
+    "retention_hint": "unknown (the invoice states no retention period; financial record retention follows the local tax rules)",
+    "summary": "Invoice INV-2026-0417 from Northwind Industrial Supply LLC to Orbit Technical Services, dated 14 March 2026 and due 13 April 2026, for mounting brackets, galvanised cable tray and an installation consumables kit. Total due is EGP 11,422.80 including 14% VAT, quoting customer purchase order PO-2026-0092.",
+    "keywords": [
+      "invoice",
+      "northwind industrial supply",
+      "orbit technical services",
+      "PO-2026-0092",
+      "procurement"
+    ],
+    "rationale": "Payment demand with invoice number, itemised lines, VAT and a due date."
+  }
+}

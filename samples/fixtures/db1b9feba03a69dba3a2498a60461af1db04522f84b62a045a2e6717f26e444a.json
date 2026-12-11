@@ -1,0 +1,25 @@
+{
+  "document": "facilities_visit_notes.txt",
+  "document_sha256": "db1b9feba03a69dba3a2498a60461af1db04522f84b62a045a2e6717f26e444a",
+  "model": "grok-4.7",
+  "recorded_at": "2026-12-11",
+  "note": "Hand-checked structured output bundled for demo mode. Not a live API response.",
+  "result": {
+    "document_class": "Other",
+    "confidence": 0.38,
+    "title": "Second floor walk-through notes",
+    "author": null,
+    "document_date": null,
+    "department": "Facilities",
+    "retention_hint": "unknown",
+    "summary": "Undated working notes from a walk-through of the second floor with a contractor: two dripping air-conditioning units above the ceiling grid, three failed light fittings in the meeting room, and an out-of-date fire extinguisher near the stairs. The writer plans to follow up the following week.",
+    "keywords": [
+      "facilities",
+      "air conditioning",
+      "contractor visit",
+      "lighting",
+      "fire extinguisher"
+    ],
+    "rationale": "Informal, undated notes with no addressee, decision or formal record structure."
+  }
+}
