@@ -1,0 +1,58 @@
+{
+  "category_name": "ECM Document Triage",
+  "min_confidence": 0.6,
+  "max_input_chars": 120000,
+  "timeout_seconds": 120,
+  "departments": [
+    "Finance",
+    "Human Resources",
+    "IT",
+    "Procurement",
+    "Legal",
+    "Operations",
+    "Sales",
+    "Facilities"
+  ],
+  "document_classes": [
+    {
+      "id": "Invoice",
+      "description": "A bill requesting payment, whether from a supplier or issued to a customer."
+    },
+    {
+      "id": "Purchase Order",
+      "description": "A commitment to buy goods or services, quoting items, quantities and prices."
+    },
+    {
+      "id": "Contract",
+      "description": "An agreement between parties: service agreement, NDA, statement of work, amendment."
+    },
+    {
+      "id": "Policy",
+      "description": "An internal policy, standard or procedure that governs how the organisation works."
+    },
+    {
+      "id": "HR Record",
+      "description": "Employment letter, leave request, appraisal, disciplinary note or other personnel document."
+    },
+    {
+      "id": "Meeting Minutes",
+      "description": "A record of a meeting: attendees, decisions and actions."
+    },
+    {
+      "id": "Report",
+      "description": "An analysis, status update, audit finding or management report."
+    },
+    {
+      "id": "Technical Document",
+      "description": "A runbook, configuration note, architecture description or technical procedure."
+    },
+    {
+      "id": "Correspondence",
+      "description": "A letter, memo or email printout that is not one of the classes above."
+    },
+    {
+      "id": "Other",
+      "description": "Fallback for documents that do not fit any class above."
+    }
+  ]
+}
