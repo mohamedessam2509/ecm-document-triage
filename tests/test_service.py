@@ -4,6 +4,7 @@ import pytest
 
 from ecm_triage.config import load_settings
 from ecm_triage.errors import FixtureNotFound
+from ecm_triage.prompt import SYSTEM_PROMPT, build_user_prompt
 from ecm_triage.service import reroute_after_review, triage_bytes, triage_path
 
 SAMPLES = Path(__file__).resolve().parent.parent / "samples"
@@ -36,6 +37,13 @@ def test_threshold_is_configurable(settings):
     strict = settings.with_overrides(min_confidence=0.95)
     outcome = triage_path(strict, SAMPLES / "hr_leave_policy.docx")
     assert outcome.status == "review"
+
+
+def test_prompt_states_the_configured_threshold(settings):
+    strict = settings.with_overrides(min_confidence=0.85)
+    prompt = build_user_prompt("document text", strict, "note.txt")
+    assert "Confidence below 0.85" in prompt
+    assert "0.6" not in SYSTEM_PROMPT
 
 
 def test_unknown_document_in_demo_mode_raises(settings, tmp_path):

@@ -149,14 +149,14 @@ It prints the JSON to stdout and exits with `2` for an unreadable document, `3` 
 
 ## Configuration
 
-`config/document_classes.json` holds the class list, the suggested departments and the defaults. Classes are data, not code:
+`config/document_classes.json` holds the class list, the suggested departments and the defaults. Classes are data, not code. Abridged here; the shipped file lists ten classes:
 
 ```json
 {
   "category_name": "ECM Document Triage",
   "min_confidence": 0.6,
   "max_input_chars": 120000,
-  "departments": ["Finance", "Human Resources", "IT", "Procurement", "Legal"],
+  "departments": ["Finance", "Human Resources", "IT", "Procurement", "Legal", "Operations", "Sales", "Facilities"],
   "document_classes": [
     {"id": "Invoice", "description": "A bill requesting payment..."},
     {"id": "Policy", "description": "An internal policy, standard or procedure..."},
@@ -323,7 +323,7 @@ pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-45 tests cover extraction for each format, schema validation (unknown class, bad confidence, bad date, unexpected fields), the Content Server mapping, review routing above and below the threshold, the review decision path through the store, the HTTP API end to end with `TestClient` (upload, batch run, accept, correct, conflict and failure paths), the CLI in demo mode, and the provider layer (configuration from the environment, both request shapes, the fallback when a provider rejects a JSON schema, and the key-variable error). The GitHub Actions workflow runs the same suite on Python 3.10 and 3.12, then builds the Docker image, starts the compose stack, and drives the health endpoint plus a batch run and an upload through the running container.
+46 tests cover extraction for each format, schema validation (unknown class, bad confidence, bad date, unexpected fields), the Content Server mapping, review routing above and below the threshold, the review decision path through the store, the HTTP API end to end with `TestClient` (upload, batch run, accept, correct, conflict and failure paths), the CLI in demo mode, the prompt carrying the configured threshold, and the provider layer (configuration from the environment, both request shapes, the fallback when a provider rejects a JSON schema, and the key-variable error). The GitHub Actions workflow runs the same suite on Python 3.10 and 3.12, then builds the Docker image, starts the compose stack, and drives the health endpoint plus a batch run and an upload through the running container.
 
 ## Limitations
 

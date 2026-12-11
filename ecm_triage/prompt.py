@@ -17,8 +17,8 @@ Rules:
 3. Report only what the document supports. Use null for author or date when the
    document does not state them. Never guess a date from context outside the
    document.
-4. Confidence is your own calibrated estimate. Below 0.6 means a human should
-   look at it; do not inflate it to avoid review.
+4. Confidence is your own calibrated estimate. Report it honestly; do not
+   inflate it to avoid review.
 5. retention_hint is a suggestion drawn from what the document itself says
    about retention, legal hold or record type. If it says nothing, answer
    "unknown". Do not invent a retention schedule.
@@ -38,6 +38,9 @@ def build_user_prompt(text: str, settings: Settings, filename: str) -> str:
         if settings.departments
         else "Departments: free text, null when the document does not say."
     )
+    review_line = (
+        f"Confidence below {settings.min_confidence:.2f} sends the document to a human reviewer."
+    )
     return f"""\
 File name: {filename}
 
@@ -45,6 +48,8 @@ Document classes (the fallback class is {fallback}):
 {class_lines}
 
 {department_line}
+
+{review_line}
 
 <document>
 {text}
