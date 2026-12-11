@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ecm-triage — document triage for Content Server</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>ecm-triage</h1>
+      <p class="sub">Grok document triage &rarr; OpenText Content Server metadata</p>
+    </div>
+    <div class="status">
+      <span class="pill" id="mode-pill">connecting</span>
+      <span class="muted" id="model-label"></span>
+      <span class="muted" id="threshold-label"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel upload-panel">
+      <div class="panel-head">
+        <h2>Upload documents</h2>
+        <span class="muted" id="upload-hint"></span>
+      </div>
+      <label id="dropzone" class="dropzone" for="file-input">
+        <input id="file-input" type="file" multiple accept=".pdf,.docx,.txt,.md">
+        <span class="drop-title">Drop files here or click to choose</span>
+        <span class="muted">PDF, DOCX, TXT, MD &middot; up to 20 MB per file</span>
+      </label>
+      <div class="row">
+        <button id="upload-btn" class="primary" disabled>Upload</button>
+        <button id="samples-btn" class="ghost">Load demo samples</button>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="panel list-panel">
+        <div class="panel-head">
+          <h2>Processing history</h2>
+          <div class="stats" id="stats"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Status</th>
+                <th>Class</th>
+                <th class="num">Confidence</th>
+                <th>Received</th>
+              </tr>
+            </thead>
+            <tbody id="doc-rows">
+              <tr><td colspan="5" class="muted empty">No documents yet. Upload one, or load the demo samples.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel detail-panel" id="detail">
+        <p class="muted">Select a document to see its metadata and Content Server payload.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
